@@ -74,7 +74,7 @@ This is independent from *isSelectable*. *staticState* will cause areas to be hi
 
 The area in question is selected. To set default selections when creating a new mapster, use $.data (see above) and this option.
 
-**boundList(*: a jQuery object with elements that are bound to the map.
+**boundList**: a jQuery object with elements that are bound to the map.
 
     boundList: null | jQuery-object
     
@@ -100,7 +100,7 @@ If there are grouped areas (areas with the same key) then the value from the fir
 
 This is used to synchronize the actions on the imagemap with the actions on a boundList. Each value should match a value from the imageMap *mapKey* tag. Any item in the boundList with missing or mismatched data will be ignored.
 
-**listSelectedAttribute'*: attribute to set or remove when an area is selected or deselected
+**listSelectedAttribute**: attribute to set or remove when an area is selected or deselected
 
     listSelectedAttribute: 'selected'
 
@@ -117,7 +117,6 @@ If a boundList is present, when a map area is selected, this class is added or r
     onClick: null | function
  
 This event occurs when the usual `click` event happens, but includes data from the mapster about the area:
-
 
     function clickHandler(data) {
         //this = area element clicked
