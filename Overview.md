@@ -1,14 +1,8 @@
-# Overview of Image Mapster and basic usage
-
-
-## Introduction
-
-
 Image Mapster: A Jquery Plugin to make image maps useful. 
 
 Project home page. [[http://www.outsharked.com/imagemapster]]
 
-See an online demo.[[http://www.outsharked.com/imagemapster/demo1.aspx]]
+See an online demo. [[http://www.outsharked.com/imagemapster/demo1.aspx]]
 
 
 ## Details
@@ -18,6 +12,8 @@ Compatible with IE 6-9, FF 2-4, Safari 3+, Chrome 10, Opera 9-10
 Comments or questions? Please leave them on my blog post about [http://www.outsharked.com/imagemapster ImageMapster]
 
 Though this is a major rewrite, this was based on code originally written by David Lynch for his plugin [[http://davidlynch.org/js/maphilight/docs/]]. His code provided the inspiration for this plug-in as well as the core rendering algorithms. 
+
+## Example Usage
 
 This example shows a usage incorporating most of the options.
 
