@@ -1,4 +1,4 @@
-*ImageMapster binds to HTML image maps, adding  UI features to turn them into useful menus or selection tools. *
+**ImageMapster binds to HTML image maps, adding  UI features to turn them into useful menus or selection tools.**
 
 Online demo: [[http://www.outsharked.com/imagemapster/demo1.aspx]] 
 
