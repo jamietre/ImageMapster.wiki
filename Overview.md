@@ -60,15 +60,15 @@ This line sets the initial state for certain areas. This can also be done by add
 
 This function is the callback for `onGetList`, above. This shows how this option can be used to generate an associated list dynamically when the mapster is created.
 
-	function buildStateList(data) {
-	    for (var i = 0; i < data.length; i++) {
-		var item = $('<div><input type="checkbox" name="' + data[i].key + '">' 
-		  + data[i].value + '</div>');
-		stateslist.append(item);
-	    }
-	    /// return the actual elements that you want to be part of the list -- not a container.
-	    return stateslist.find("input:checkbox");
-	};
+        function buildStateList(data) {
+            for (var i = 0; i < data.length; i++) {
+                var item = $('<div><input type="checkbox" name="' + data[i].key + '">' 
+                  + data[i].value + '</div>');
+                stateslist.append(item);
+            }
+            /// return the actual elements that you want to be part of the list -- not a container.
+            return stateslist.find("input:checkbox");
+        };
 
 This function was assigned to the `onClick` event above. In this example we use it to do some additional work when an area is selected or deselected: to style the wrapper item for a list element.
 
