@@ -18,10 +18,13 @@ Though this is a major rewrite, this was based on code originally written by Dav
 
 ## Example Usage
 
+Basic usage using default options:
+
+    $('img').mapster();
+
 This example shows a usage incorporating most of the options.
 
-
-        var img = $('#usa_image');
+var img = $('#usa_image');
 
         img.mapster({
             isSelectable: true,         // areas can be selected/deselected
