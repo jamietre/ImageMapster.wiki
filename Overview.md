@@ -50,8 +50,8 @@ This section adds some data to `area` tags, to create tooltips upon mouseover. I
 
         // Set tooltips for a few states
         $('area[title=OK]').first().data("mapster", { toolTip: "Oklahoma is OK!" });
-	$('area[title=TX]').first().data("mapster", { toolTip: "Don't mess with Texas." });
-	$('area[title=AK]').first().data("mapster", { toolTip: "It is cold in Alaska...." });
+        $('area[title=TX]').first().data("mapster", { toolTip: "Don't mess with Texas." });
+        $('area[title=AK]').first().data("mapster", { toolTip: "It is cold in Alaska...." });
 
 This line sets the initial state for certain areas. This can also be done by adding `selected: true` to the area data, as with the tooltips, but a direct interface is provided for selecting and deselecting areas.
 	
