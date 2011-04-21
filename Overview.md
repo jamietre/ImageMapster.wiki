@@ -4,6 +4,7 @@ Project home page. [[http://www.outsharked.com/imagemapster]]
 
 See an online demo. [[http://www.outsharked.com/imagemapster/demo1.aspx]]
 
+Go to [[Options]]
 
 ## Details
 
