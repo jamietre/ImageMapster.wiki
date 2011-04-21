@@ -1,4 +1,4 @@
-#summary Overview of Image Mapster and basic usage
+# Overview of Image Mapster and basic usage
 
 
 ## Introduction
