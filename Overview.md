@@ -26,9 +26,9 @@ This example shows a usage incorporating most of the options.
 
 var img = $('#usa_image');
 
-        img.mapster({
-            isSelectable: true,         // areas can be selected/deselected
-            mapKey: 'title',            // the attribute on each area tag that identifies
+    img.mapster({
+        isSelectable: true,         // areas can be selected/deselected
+        mapKey: 'title',            // the attribute on each area tag that identifies
                                     // it uniquely (or as part of a group with the same value)
         mapValue: 'full',           // a user-defined attribute on the area tag that will be passed
                                     // in onGetList - can be used for quick and dirty listmaking
