@@ -1,4 +1,4 @@
-# Options for use with Image Mapster
+# Usage and Options
 
 [[Overview]]
 
