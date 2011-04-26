@@ -1,5 +1,8 @@
-(1.0.5)
+4/26/2011 Released 1.0.5
 
+* Corrected jquery attribute selector (not using quote marks)
+* added area persistence behavior options
+* tooltips not working in Firefox - bug in area data management. Deprecated use of jquery.data for passing area-specific options, added "areas" option to replace
 * fixed "showToolTip" default property name (was showToolTips) - should have had no effect
 
 4/20/2011 Released 1.0.4
