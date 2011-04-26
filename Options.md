@@ -35,10 +35,18 @@ Select or deselect alements in the mapster bound to the image using a key (as id
 ----
 ## Options
 
-Options can be assigned when creating a mapster. Some options can also be applied on a per-element basis (if it makes sense), e.g. any rendering options, *selected*, *staticState*. To apply options to an area, use` jquery.data("mapster")` to add an object to an area element, for example:
-
-    $('#some_area').data("mapster",{
-       selected: true; 
+Options can be assigned when creating a mapster in the usual jQuery plugin fashion as an object with each property representing an option name and value. Some options can also be applied on a per-element basis (if it makes sense), e.g. any rendering options, *selected*, *staticState*. To apply options to an area, pass them as an array of objects in the *areas* option, with a property called *key* that identifies the area for which these options should apply. The value of *key* should match one of the *keyValues* from the areas. For example, if two-letter state codes are used as keys, the following would cause Texas and Alabama to be selected initially:
+    
+    $('#some_img').mapster({
+        ... options ...,
+        areas:  [{
+               key: "TX", 
+               selected: true
+            },
+            { 
+               key: "AL",
+               selected: true
+            }]
     });
 
 Some basic options inherited from maphilight: These control the way highlighted areas are rendered and can be applied globally to the map, or to each element. 
@@ -52,8 +60,7 @@ Some basic options inherited from maphilight: These control the way highlighted 
     strokeWidth: 1,
     fade: true
 
-
-Please see the maplight web site for details for now. Work is in progress to replace the effects with jQuery UI.
+Please see the maplight web site for details for now. Work is in progress to replace the effects with jQuery UI. 
 
 **isSelectable**: the area on the map can be selected (or deselected).
 
@@ -73,7 +80,7 @@ This is independent from *isSelectable*. *staticState* will cause areas to be hi
 
     selected: false | true
 
-The area in question is selected. To set default selections when creating a new mapster, use $.data (see above) and this option.
+The area in question is selected. To set default selections when creating a new mapster, use this option for a specific area (see above).
 
 **boundList**: a jQuery object with elements that are bound to the map.
 
@@ -172,4 +179,28 @@ When tooltips are rendered, the code attempts to determine the best place for it
 
     toolTip: 'text' | jQuery object
 
-When present and showToolTips = true, a *toolTipContainer* will be created this will be inserted into it, either as inner text (if only text as passed) or as HTML if a jQuery object is passed.
+When this area-specific option is present and showToolTips = true, a *toolTipContainer* will be created this will be inserted into it, either as inner text (if only text as passed) or as HTML if a jQuery object is passed.
+
+**toolTipClose**: specify the behavior that causes a toolTip to close.
+
+    toolTipClose: ['area-mouseout', ... ]
+
+At the present time there are two options available: `area-mouseout` and `tooltip-click`. The former is the default, and causes the tooltip to disappear when the user moves their mouse out of the area that activated it. `tooltip-click` will cause the tooltip to remain active until it is clicked. 
+
+If an behavior option is used, any active tooltip will disappear when a new one is created. Setting this option to an empty array will result in tooltips never closing, however, it could be handled manually:
+
+**toolTipShow**: callback when a toolTip is created
+
+    toolTipShow: null | function
+
+This will call a function when a tooltip is shown, with the following data:
+
+    function toolTopShowHandler(area,obj) {
+         obj = {
+                target: area,
+                areaTarget: $(area),
+                areaOptions: { area_options },
+                key: "area_key",
+                selected: true | false
+         };
+    } 
