@@ -213,7 +213,7 @@ This will call a function when a tooltip is shown, with the following data:
 
 This can be used to control tooltip closing behavior directly, if desired.
 
-#Callbacks and events
+###Callbacks and events
 
 **onClick**: a callback when an area is clicked. 
 
