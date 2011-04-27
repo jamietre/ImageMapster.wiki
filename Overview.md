@@ -25,8 +25,7 @@ Basic usage using default options:
 
 This example shows a usage incorporating most of the options.
 
-var img = $('#usa_image');
-
+    var img = $('#usa_image');
     img.mapster({
         isSelectable: true,         // areas can be selected/deselected
         mapKey: 'title',            // the attribute on each area tag that identifies
@@ -58,7 +57,15 @@ var img = $('#usa_image');
         ]
     });
 
-The last option, `areas`, adds area-specific configuration options. The `key` property will apply these options to areas with a matching `mapKey`. If there are multiple areas that are part of a group, as is common with complex maps, they are all treated as a single area, and these options will apply to the entire group matching the key.
+The last option, `areas`, adds area-specific configuration options. The `key` property will apply these options to areas with a matching `mapKey`. If there are multiple areas that are part of a group, as is common with complex maps, they are all treated as a single area, and these options will apply to the entire group matching the key. HTML for the above might look like:
+
+    <img src="images/usamap.png" usemap="#usamap">
+    <map name="usamap">
+        <area href="#" title="HI" full="Hawaii" shape="poly" coords="169,391,170,389,172,388,172,389,170,391,169,391">
+        .... // additional areas
+    </map>
+
+"full" is not a real HTML attribute, but is a _custom attribute_ used to provide a full name for each area. This is identified with the `mapValue` option, and is used to simplify creating associated lists. The `onGetList` callback will provide the keys & values for each unique area.
 
 **Setting initial selected state**
 
@@ -67,7 +74,9 @@ Startup selected state can be set with area-specific option when the mapster is 
     // Set these states to be initially selected
     img.mapster('set',true,'AR,AZ,OK,ME');
 
-The function below is an example of a callback for the `onGetList` option. This shows how the option can be used to generate an associated list dynamically when the mapster is created.
+**Callback options**
+
+Several options are events or callbacks, to which you can assign a function to take further action. The function below is an example of a callback for the `onGetList` option. This shows how the option can be used to generate an associated list dynamically when the mapster is created.
 
     function buildStateList(data) {
         for (var i = 0; i < data.length; i++) {
