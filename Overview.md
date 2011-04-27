@@ -9,11 +9,11 @@ Go to [[Options]]
 ## Details
 
 Compatible with 
-* IE 6-9
-* Firefox 2-4
-* Safari 3-5
-* Chrome -10
-* Opera 9-10
+- IE 6-9
+- Firefox 2-4
+- Safari 3-5
+- Chrome -10
+- Opera 9-10
 
 This plugin started as an extension to code originally written by David Lynch for [[http://davidlynch.org/js/maphilight/docs/]]. It was completely rewritten at version 1.0.3 but still incorporates some of the original code and core rendering algorithms. 
 
