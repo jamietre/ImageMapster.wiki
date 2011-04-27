@@ -1,6 +1,7 @@
 4/27/2011 Released 1.0.6
 
 Bugfixes:
+
 * Problem when not using mapKey 
 * staticState=false not working
 
