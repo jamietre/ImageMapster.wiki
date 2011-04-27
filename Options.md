@@ -23,14 +23,19 @@ Programatically select elements from the image map. The programmatic selection/d
 **set**: select or deselect an element
 
     $('area').mapster('set',selected);
+    ---    
+    selected: true | false
+    key: string or comma-separated strings
 
 Select or deselect alements from jQuery objects wrapping "area" tags on the map based on truthiness of selected.
 
-    $('img').mapster('set',selected,'key');
+    $('img').mapster('set',selected,key);
+    ---
+    selected: true | false
+    key: string or comma-separated strings
 
-Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*
+Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*)
 
-----
 ## Options
 
 Options can be assigned when creating a mapster in the usual jQuery plugin fashion as an object with each property representing an option name and value. Some options can also be applied on a per-element basis (if it makes sense), e.g. any rendering options, *selected*, *staticState*, *toolTip*. To apply options to an area, pass them as an array of objects in the *areas* option, with a property called *key* that identifies the area for which these options should apply. The value of *key* should match one of the *keyValues* from the areas. For example, if two-letter state codes are used as keys, the following would cause Texas and Alabama to be selected initially:
@@ -48,24 +53,59 @@ Options can be assigned when creating a mapster in the usual jQuery plugin fashi
             }]
     });
 
-Some basic options inherited from maphilight: These control the way highlighted areas are rendered and can be applied globally to the map, or to each element. 
+*How to use this section*
 
-    fill: true,
-    fillColor: '000000',
-    fillOpacity: 0.2,
-    stroke: true,
-    strokeColor: 'ff0000',
-    strokeOpacity: 1,
-    strokeWidth: 1,
+Each option is shown in the following format:
+
+    optionName: defaultValue | other | values
+
+That is, the first value shown is the default, and any other possible values are shown. If only specific values are permitted, then those values will be explicitly listed separated by a bar `|`. If any value of a particular type, e.g. `string` is allowed, then the type will be shown.
+
+###Area selection rendering options
+
+The options below control the way highlighted areas are rendered. Each  and can be applied globally to the map, or to each element. 
+
+    fill: true | false
+
+Areas should be flood-filled when moused over or highlighted.
+
+    fillColor: '000000'
+
+The color used for flood fill.
+
+    fillOpacity: 0.2
+
+The opacity of the fill.
+
+    stroke: true
+
+Areas should be outlined when moused over or highlighted.
+
+    strokeColor: 'ff0000'
+
+The color of the outline.
+
+    strokeOpacity: 1
+
+The opacity of the outline.
+
+    strokeWidth: 1
+
+The width of the outline.
+
     fade: true
 
-Please see the maplight web site for details for now. Work is in progress to replace the effects with jQuery UI. 
+Use a fade effect when highlighting areas on mouseover. NOTE: This effect does not use jQuery UI. Planned enhancements in the near future include integration with jQuery UI effects.
 
-**isSelectable**: the area on the map can be selected (or deselected).
+###Area selection state options
 
-    isSelectable: false | true
+The following options determine behavior for areas.
 
-When true, the image map will function like a multiple-select menu. Users can click any area to select or deselect it. This option can be applied to individual areas.
+**isSelectable**: the map or an area on the map can be selected (or deselected).
+
+    isSelectable: true | false
+
+When true, the image map will function like a multiple-select menu. Users can click any area to select or deselect it. When applied to the entire map, it determines whether or not the click-selection functionality is enabled. When applied to an area, it determines whether that individual area (or group) can be selected. By default, the map and all areas are selectable.
 
 **staticState**: the map or area is permanently in a selected or deselected state.
 
@@ -73,7 +113,7 @@ When true, the image map will function like a multiple-select menu. Users can cl
 
 When true or false, the map or area to which this option applies will be permanently selected or deselected. Typically this is more useful applied to individual areas that you want to exclude from the interactive part of the map.
 
-This is independent from *isSelectable*. *staticState* will cause areas to be highlighted or not highlighted, and they will not respond visually to a mouseover. *isSelectable* determines whether an area can be click selected.
+*staticState* forces an area to be always selected or deselected. If set, this will supercede *isSelectable*. Something with a *staticState* will always be in that state and it cannot be changed by the user.
 
 **selected**: initial selection state of an area.
 
@@ -81,43 +121,45 @@ This is independent from *isSelectable*. *staticState* will cause areas to be hi
 
 The area in question is selected. To set default selections when creating a new mapster, use this option for a specific area (see above).
 
-**boundList**: a jQuery object with elements that are bound to the map.
+**mapKey**: an attribute identifying each imagemap area. 
 
-    boundList: null | jQuery-object
-    
-boundList can be any list of objects. To be bound to the map, they must contain an attribute called *listKey* whose value matches the value in the area tag's *mapKey* attribute (see below). If more than one element in the list has the same value, the action will affect all matching elements.
-
-**mapKey**: an attribute identifying each imagemap area.
-
-    mapKey: 'title'
+    mapKey: 'title' | string | null
 
 Each `area` tag in the image map should be identified with this attribute. Any areas that share the same value will be considered part of a group, and acted on simultaneously. If any member of a group is selected or highlighted, then all members will be. If you don't want this functionality, ensure each key is unique. Any `area` tags that are missing this attribute will be excluded from the image map entirely. (This is functionally identical to setting `staticState=false`.
 
-**mapValue**: an attribute on each `area` tag containing additional information for each area.
+If no `mapKey` is provided, then each area will be treated individually. Furthermore, if not provided, ImageMapster will assign an attribute called *mapster_id* to each area in order to facilitate referencing internal data associated with each area. If a `mapKey` is provided, no changes will be made to the markup.
 
-    mapValue: 'text'
+**mapValue**: an attribute on each `area` tag containing additional descriptive information about an area.
 
-This option is applicable only when using *onGetList*. When set, the data provided to the callback function will include this text for each group. This can be used to easily build a list with associated information without having to match against another resource.
+    mapValue: 'text' | string | null
+
+This option is applicable only when using *onGetList*. When set, the data provided to the callback function will include this text for each group. This can be used to simplify building a list with associated information, without having to match against another resource. It also ties this information to the image map itself. It is not required to use this option when using `onGetList`.
 
 If there are grouped areas (areas with the same key) then the value from the first one found with data in this attribute will be used.
 
+**boundList**: a jQuery object whose elements are bound to the map.
+
+    boundList: null | jQuery-object
+    
+boundList can be any list of objects. To be bound to the map, they must contain an attribute whose name is identified by the option *listKey*, and whose value matches the value in an area tag's *mapKey* attribute. If more than one element in the list has the same value, the action will affect all matching elements.
+
 **listKey**: an attribute on items in a *boundList* that corresponds to the value of the *mapKey* attributes.
 
-    listKey: 'value'
+    listKey: 'value' | string
 
 This is used to synchronize the actions on the imagemap with the actions on a boundList. Each value should match a value from the imageMap *mapKey* tag. Any item in the boundList with missing or mismatched data will be ignored.
 
 **listSelectedAttribute**: attribute to set or remove when an area is selected or deselected
 
-    listSelectedAttribute: 'selected'
+    listSelectedAttribute: 'selected' | null
 
 If boundList is present, when a map area is selected, set or remove this attribute on the list element that matches that area based on their respective keys.
 
 **listSelectedClass**: a class to add or remove when an area is selected or deselected
 
-    listSelectedClass: ''
+    listSelectedClass: null | string
 
-If a boundList is present, when a map area is selected, this class is added or removed from the corresponding list element. This can be used to easily create any kind of associated action when areas on the map are changed.
+If a `boundList` is present, when a map area is selected, this class is added or removed from the corresponding list element. This can be used to easily create any kind of associated action when areas on the map are changed.
 
 **onClick**: a callback when an area is clicked. 
 
@@ -164,13 +206,13 @@ If a non-false value or "asc" is passed, the list will be sorted in ascending or
 
     showToolTip: false | true
 
-When showToolTip is true, mapster will look for a property called `toolTip` in the jQuery data object associated with an area. If present, a tool tip dialog will be shown on mouseover for that area. It will automatically be closed on mouseout. This option does not apply at the item level, only the presence of tooltip data is necessary.
+When `showToolTip` is true, mapster will look for a property called `toolTip` in the `areas` option for a an area. If present, a tool tip dialog will be shown on mouseover for that area. It will automatically be closed according to the behavior specified by `toolTipClose`. This option does not apply at the item level, but rather enables tooltips for the entire map. At the item level, only the presence of tooltip data is necessary for a tooltip to appear.
 
 **toolTipContainer**: HTML describing the popup that will be created for tooltips.
 
-    toolTipContainer: '<div style="border: 2px solid black; ... ></div>'
+    toolTipContainer: '<div ... ></div>' | html string | jQuery object
 
-A very basic div is included as the default tooltip container. This can be replaced with anything.
+A basic div is included as the default tooltip container. This can be replaced with anything.
 
 When tooltips are rendered, the code attempts to determine the best place for it. It will try to position it in near the top-left part of the area, and continue to try other corners in order to render it within the confines of the container where the image map resides.
 
@@ -178,15 +220,15 @@ When tooltips are rendered, the code attempts to determine the best place for it
 
     toolTip: 'text' | jQuery object
 
-When this area-specific option is present and showToolTips = true, a *toolTipContainer* will be created this will be inserted into it, either as inner text (if only text as passed) or as HTML if a jQuery object is passed.
+When this area-specific option is present and showToolTips = true, a *toolTipContainer* will be created this will be inserted into it, either as inner text (if only text as passed) or as HTML if a jQuery object is passed. In order to pass anything other than plain text using this option you _must_ use a jQuery object. Any string will be treated as plain text (and special characters rendered correctly).
 
 **toolTipClose**: specify the behavior that causes a toolTip to close.
 
-    toolTipClose: ['area-mouseout', ... ]
+    toolTipClose: ['area-mouseout'] | string array with one or more of 'area-mouseout', 'tooltip-click' | null
 
 At the present time there are two options available: `area-mouseout` and `tooltip-click`. The former is the default, and causes the tooltip to disappear when the user moves their mouse out of the area that activated it. `tooltip-click` will cause the tooltip to remain active until it is clicked. 
 
-If an behavior option is used, any active tooltip will disappear when a new one is created. Setting this option to an empty array will result in tooltips never closing, however, it could be handled manually:
+If any behavior option is used, any active tooltip will disappear when a new one is created. Setting this option to an empty array will result in tooltips never closing, however, it could be handled manually:
 
 **toolTipShow**: callback when a toolTip is created
 
@@ -203,3 +245,5 @@ This will call a function when a tooltip is shown, with the following data:
                 selected: true | false
          };
     } 
+
+This can be used to control tooltip closing behavior directly, if desired.
