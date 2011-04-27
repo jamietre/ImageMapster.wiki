@@ -9,13 +9,13 @@ Go to [[Options]]
 ## Details
 
 Compatible with 
- * IE 6-9
- * Firefox 2-4
- * Safari 3+
- * Chrome (all, I think)
- * Opera 9-10
+* IE 6-9
+* Firefox 2-4
+* Safari 3-5
+* Chrome -10
+* Opera 9-10
 
-Though this is a major rewrite, this was based on code originally written by David Lynch for his plugin [[http://davidlynch.org/js/maphilight/docs/]]. His code provided the inspiration for this plug-in as well as the core rendering algorithms. 
+This plugin started as an extension to code originally written by David Lynch for [[http://davidlynch.org/js/maphilight/docs/]]. It was completely rewritten at version 1.0.3 but still incorporates some of the original code and core rendering algorithms. 
 
 ## Example Usage
 
@@ -36,30 +36,38 @@ var img = $('#usa_image');
         listKey: 'name',            // the attribute on the list elements that matches it with 
                                     // mapKey
         listSelectedAttribute:      // an attribute that will be created or removed from the list element
-            'checked',                  // matching an area when it is selected or deselected
+            'checked',              // matching an area when it is selected or deselected
         onGetList: buildStateList,  // a function to build a list from the areas
         onClick: 
             styleElementWrapper     // event when item is clicked
         showToolTip: true,          // enable tooltips for the map, individual data is provided
                                     // in jQuery data("mapster") associated with area tags
         toolTipContainer: 
-            getToolTipContainer();      // HTML or jQuery object that will be rendered for tooltips
-        sortList: "asc"             // the list of values will be sorted when passed to onGetList function
+            getToolTipContainer();  // HTML or jQuery object that will be rendered for tooltips
+        sortList: "asc",            // the list of values will be sorted when passed to onGetList function
+        areas: [                    // an array of area-specific configuration options
+        {
+            key: "OK",
+            tooltip: "Oklahoma is OK!",
+            selected: true
+        },
+        {
+            key: "TX",
+            tooltip: "Don't mess with Texas."
+        }
+        ]
     });
 
-This section adds some data to `area` tags, to create tooltips upon mouseover. If there are multiple areas that are part of a group, as is common with complex maps, data only needs to be added to one member of the group. Any `area` tags that share the same `mapKey` are considered a single entity, and all actions will affect the entire group.
+The last option, `areas`, adds area-specific configuration options. The `key` property will apply these options to areas with a matching `mapKey`. If there are multiple areas that are part of a group, as is common with complex maps, they are all treated as a single area, and these options will apply to the entire group matching the key.
 
-    // Set tooltips for a few states
-    $('area[title=OK]').first().data("mapster", { toolTip: "Oklahoma is OK!" });
-    $('area[title=TX]').first().data("mapster", { toolTip: "Don't mess with Texas." });
-    $('area[title=AK]').first().data("mapster", { toolTip: "It is cold in Alaska...." });
+**Setting initial selected state**
 
-This line sets the initial state for certain areas. This can also be done by adding `selected: true` to the area data, as with the tooltips, but a direct interface is provided for selecting and deselecting areas.
+Startup selected state can be set with area-specific option when the mapster is created, as in the Oklahoma area-specific data above. A programmatic interface is also provided for selecting and deselecting areas.
 	
     // Set these states to be initially selected
     img.mapster('set',true,'AR,AZ,OK,ME');
 
-This function is the callback for `onGetList`, above. This shows how this option can be used to generate an associated list dynamically when the mapster is created.
+The function below is an example of a callback for the `onGetList` option. This shows how the option can be used to generate an associated list dynamically when the mapster is created.
 
     function buildStateList(data) {
         for (var i = 0; i < data.length; i++) {
@@ -71,7 +79,7 @@ This function is the callback for `onGetList`, above. This shows how this option
         return stateslist.find("input:checkbox");
     };
 
-This function was assigned to the `onClick` event above. In this example we use it to do some additional work when an area is selected or deselected: to style the wrapper item for a list element.
+The next function is an example for the `onClick` callback. In this example we use it to do some additional work when an area is selected or deselected: style the wrapper item for a list element.
 
     function styleElementWrapper(area,object_data) {
         if (object_data.selected) {
@@ -81,7 +89,7 @@ This function was assigned to the `onClick` event above. In this example we use 
         }
     }
 
-This function just returns a jQuery object that represents the tooltip container. This could have been applied directly to the option as a string, or as a jQuery object, in this example we are just returning a string to keep the code less messy above.
+This function below is used in the example to return a jQuery object that represents the tooltip container. This could have been applied directly to the option as a string, or as a jQuery object, in this example we are just returning a string to keep the code clean in the configuration above.
 
 	function getToolTipContainer() {
 	  return $('<div style="border: 2px solid black; background: #EEEEEE; 
