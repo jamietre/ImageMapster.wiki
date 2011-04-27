@@ -1,3 +1,8 @@
+1.0.7
+
+* Pass listTarget to onClick callback even when !isSelectable (previously passed null)
+
+
 4/27/2011 Released 1.0.6
 
 Bugfixes:
