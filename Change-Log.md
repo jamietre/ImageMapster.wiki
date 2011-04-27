@@ -1,7 +1,9 @@
 1.0.7
 
 * Pass listTarget to onClick callback even when !isSelectable (previously passed null)
-
+* Pass ref to toolTip element on callback
+* Don't show tooltip again if the one for an area is already displayed
+* Add singleSelect option - clears any other selected item when a new item is selected
 
 4/27/2011 Released 1.0.6
 
