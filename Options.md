@@ -121,6 +121,8 @@ When true or false, the map or area to which this option applies will be permane
 
 The area in question is selected. To set default selections when creating a new mapster, use this option for a specific area (see above).
 
+###Area grouping and metadata options
+
 **mapKey**: an attribute identifying each imagemap area. 
 
     mapKey: 'title' | string | null
@@ -136,6 +138,8 @@ If no `mapKey` is provided, then each area will be treated individually. Further
 This option is applicable only when using *onGetList*. When set, the data provided to the callback function will include this text for each group. This can be used to simplify building a list with associated information, without having to match against another resource. It also ties this information to the image map itself. It is not required to use this option when using `onGetList`.
 
 If there are grouped areas (areas with the same key) then the value from the first one found with data in this attribute will be used.
+
+###External list options
 
 **boundList**: a jQuery object whose elements are bound to the map.
 
@@ -161,46 +165,7 @@ If boundList is present, when a map area is selected, set or remove this attribu
 
 If a `boundList` is present, when a map area is selected, this class is added or removed from the corresponding list element. This can be used to easily create any kind of associated action when areas on the map are changed.
 
-**onClick**: a callback when an area is clicked. 
-
-    onClick: null | function
- 
-This event occurs when the usual `click` event happens, but includes data from the mapster about the area:
-
-    function clickHandler(data) {
-        //this = area element clicked
-        //data = {
-            target: area DOM element clicked
-            listTarget: matching $(item) from boundList
-            areaTarget: matching $(area)
-            areaOptions: options active for this area
-            key: mapKey for this area
-            selected: whether or not item is now selected 
-        };
-    }
-
-This can be used to perform additional actions on a click without binding another event and having to obtain information manually.
-
-**onGetList**: a callback on mapster initialization that provides summary data about the image map, and expects a jQuery list to be returned.
-
-    onGetList: null | function
-
-This callback allows you to dynamically provide a boundList based on summary data from the imagemap itself, rather than providing the list up front. The event passes an array of all the unique keys and values found in the areas. The client should return a jQuery object containing all the elements that make up the bound list, the same as if it was assigned manually. Typical function structure is as follows:
-
-    function getListHandler(data) {
-        for (var i=0;i<data.length;i++) {
-            element = ... // create an HTML element using data.key & data.value 
-            myListContainer.append(element);
-        }
-        // do not return the container - only the actual elements that make up the list
-        return myListContainer.children();
-    }
-
-**sortList**: sort the values before calling *onGetList*
-
-    sortList: false | 'asc' | 'desc'
-
-If a non-false value or "asc" is passed, the list will be sorted in ascending order by the area value from *mapValue*. If "desc" is passed, the list will be sorted in descending order.
+###Tooltip options
 
 **showToolTip**: enable tooltips for rollovers
 
@@ -247,3 +212,46 @@ This will call a function when a tooltip is shown, with the following data:
     } 
 
 This can be used to control tooltip closing behavior directly, if desired.
+
+#Callbacks and events
+
+**onClick**: a callback when an area is clicked. 
+
+    onClick: null | function
+ 
+This event occurs when the usual `click` event happens, but includes data from the mapster about the area:
+
+    function clickHandler(data) {
+        //this = area element clicked
+        //data = {
+            target: area DOM element clicked
+            listTarget: matching $(item) from boundList
+            areaTarget: matching $(area)
+            areaOptions: options active for this area
+            key: mapKey for this area
+            selected: whether or not item is now selected 
+        };
+    }
+
+This can be used to perform additional actions on a click without binding another event and having to obtain information manually.
+
+**onGetList**: a callback on mapster initialization that provides summary data about the image map, and expects a jQuery list to be returned.
+
+    onGetList: null | function
+
+This callback allows you to dynamically provide a boundList based on summary data from the imagemap itself, rather than providing the list up front. The event passes an array of all the unique keys and values found in the areas. The client should return a jQuery object containing all the elements that make up the bound list, the same as if it was assigned manually. Typical function structure is as follows:
+
+    function getListHandler(data) {
+        for (var i=0;i<data.length;i++) {
+            element = ... // create an HTML element using data.key & data.value 
+            myListContainer.append(element);
+        }
+        // do not return the container - only the actual elements that make up the list
+        return myListContainer.children();
+    }
+
+**sortList**: sort the values before calling *onGetList*
+
+    sortList: false | 'asc' | 'desc'
+
+If a non-false value or "asc" is passed, the list will be sorted in ascending order by the area value from *mapValue*. If "desc" is passed, the list will be sorted in descending order.
