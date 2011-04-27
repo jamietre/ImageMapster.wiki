@@ -25,7 +25,6 @@ Programatically select elements from the image map. The programmatic selection/d
     $('area').mapster('set',selected);
     ---    
     selected: true | false
-    key: string or comma-separated strings
 
 Select or deselect alements from jQuery objects wrapping "area" tags on the map based on truthiness of selected.
 
