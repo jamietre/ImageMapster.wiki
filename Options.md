@@ -4,8 +4,6 @@
 
 Basic usage and options. Generally speaking, you just apply ImageMapster to a jQuery object containing images. They must be associated with an imagemap via the `usemap` tag. ImageMapster can support multiple simultaneous image maps. If you apply it to a jQuery object with several images, they will all use the same options provided. 
 
----
-
 ## Usage
 
 **mapster**: Bind to all selected images.
