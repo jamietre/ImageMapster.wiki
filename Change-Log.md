@@ -1,3 +1,9 @@
+4/27/2011 Released 1.0.6
+
+Bugfixes:
+* Problem when not using mapKey 
+* staticState=false not working
+
 4/26/2011 Released 1.0.5
 
 * Corrected jquery attribute selector (not using quote marks)
