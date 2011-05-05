@@ -1,5 +1,6 @@
-1.0.7
+5/5/2011 Released 1.0.8
 
+* Handle problem when "img.complete" is not true at config time and "set" commands are issued after initial config call but before config is complete. Queue any "set" commands and process them after the timer callback.
 * Pass listTarget to onClick callback even when !isSelectable (previously passed null)
 * Pass ref to toolTip element on callback
 * Don't show tooltip again if the one for an area is already displayed
