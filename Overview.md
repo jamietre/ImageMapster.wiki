@@ -32,10 +32,11 @@ This example shows a usage incorporating most of the options.
                                     // it uniquely (or as part of a group with the same value)
         mapValue: 'full',           // a user-defined attribute on the area tag that will be passed
                                     // in onGetList - can be used for quick and dirty listmaking
-        listKey: 'name',            // the attribute on the list elements that matches it with 
-                                    // mapKey
-        listSelectedAttribute:      // an attribute that will be created or removed from the list element
-            'checked',              // matching an area when it is selected or deselected
+        listKey: 'name',            // the attribute on the external list that matches it with 
+                                    // the image map. These values should correspond with the 
+                                    // mapKey values from the imagemap.
+        listSelectedAttribute:      // an attribute that will be created or removed from the external list
+            'checked',              // element matching an area when it is selected or deselected
         onGetList: buildStateList,  // a function to build a list from the areas
         onClick: 
             styleElementWrapper     // event when item is clicked
