@@ -99,7 +99,7 @@ The next function is an example for the `onClick` callback. In this example we u
         }
     }
 
-This function below is used in the example to return a jQuery object that represents the tooltip container. This could have been applied directly to the option as a string, or as a jQuery object, in this example we are just returning a string to keep the code clean in the configuration above.
+This function below is used in the example to return a jQuery object that represents the tooltip container. This could have been applied directly to the option list. In this example we are using a function to keep the code clean in the configuration above.
 
 	function getToolTipContainer() {
 	  return $('<div style="border: 2px solid black; background: #EEEEEE; 
