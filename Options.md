@@ -106,6 +106,12 @@ The following options determine behavior for areas.
 
 When true, the image map will function like a multiple-select menu. Users can click any area to select or deselect it. When applied to the entire map, it determines whether or not the click-selection functionality is enabled. When applied to an area, it determines whether that individual area (or group) can be selected. By default, the map and all areas are selectable.
 
+**singleSelect**: only one area can be selected at a time
+
+    singleSelect: false | true
+
+When true, only one or zero areas can be selected at any given time. If an area is selected and the user selects another area, the previously selected area will become deselected.  Unlike "staticState", this property cannot be overridden by setting areas programatically, only one (or zero) areas can ever be selected when this option is true.
+
 **staticState**: the map or area is permanently in a selected or deselected state.
 
     staticState: null | true | false
