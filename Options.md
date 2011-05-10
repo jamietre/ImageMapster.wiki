@@ -35,6 +35,18 @@ Select or deselect alements from jQuery objects wrapping "area" tags on the map 
 
 Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*)
 
+**unbind**: unbind ImageMapster from an image
+
+    $('img').mapster('unbind');
+
+Removes the ImageMapster binding from an image and restores it to its original state. All visible elements (selections, tooltips) will be removed.
+
+    $('img').mapster('unbind',preserveState);
+    ---
+    preserveState: true | false
+
+If the optional "preserveState" parameter is true, the selection overlay and any active tooltips will be preserved. Tooltips can still be dismissed by a user click, but once unbound, the selection states can no longer be controlled either by the user or programatically.
+
 ## Options
 
 Options can be assigned when creating a mapster in the usual jQuery plugin fashion as an object with each property representing an option name and value. Some options can also be applied on a per-element basis (if it makes sense), e.g. any rendering options, *selected*, *staticState*, *toolTip*. To apply options to an area, pass them as an array of objects in the *areas* option, with a property called *key* that identifies the area for which these options should apply. The value of *key* should match one of the *keyValues* from the areas. For example, if two-letter state codes are used as keys, the following would cause Texas and Alabama to be selected initially:
