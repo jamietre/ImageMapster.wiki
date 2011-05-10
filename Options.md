@@ -118,7 +118,7 @@ When true, only one or zero areas can be selected at any given time. If an area 
 
 When true or false, the map or area to which this option applies will be permanently selected or deselected. Typically this is more useful applied to individual areas that you want to exclude from the interactive part of the map.
 
-*staticState* forces an area to be always selected or deselected. If set, this will supercede *isSelectable*. Something with a *staticState* will always be in that state and it cannot be changed by the user.
+*staticState* forces an area to be always selected or deselected. If set, this will supercede *isSelectable*. Something with a *staticState* will always be in that state and it cannot be changed by the user. Note that when setting states programatically, this option will not be honored; it only affects user interaction.
 
 **selected**: initial selection state of an area.
 
