@@ -1,3 +1,8 @@
+1.0.9
+
+* added "unbind" option to remove mapster from an image
+* clear command queue after processing
+
 5/5/2011 Released 1.0.8
 
 * Handle problem when "img.complete" is not true at config time and "set" commands are issued after initial config call but before config is complete. Queue any "set" commands and process them after the timer callback.
