@@ -35,7 +35,7 @@ Select or deselect alements from jQuery objects wrapping "area" tags on the map 
 
 Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*)
 
-**get**: get selected keys
+**get**: get keys for all selected areas
 
     $('img').mapster('get');
 
