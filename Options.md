@@ -38,12 +38,11 @@ Select or deselect alements in the mapster bound to the image using a key (as id
 **get**: get keys for all selected areas
 
     $('img').mapster('get');
+    $('img).mapster('get',key);
+    ---
+    key: string of a single mapKey 
 
-Returns a comma-separated list of keys representing the areas currently selected.
-
-    $('img).mapster('get','array');
-
-Returns an array with an element containing the key value of each selected area or area group.
+When no "key" parameter is included, returns a comma-separated list of keys representing the areas currently selected. If specified, returns true or false indicating whether the area specified is selected.
 
 **unbind**: unbind ImageMapster from an image
 
@@ -56,6 +55,19 @@ Removes the ImageMapster binding from an image and restores it to its original s
     preserveState: true | false
 
 If the optional "preserveState" parameter is true, the selection overlay and any active tooltips will be preserved. Tooltips can still be dismissed by a user click, but once unbound, the selection states can no longer be controlled either by the user or programatically.
+
+**rebind**: rebind ImageMapster with new options
+
+    $('img').mapster('rebind',options);
+
+This will refresh the options applied to the current map, and refresh state information to reflect new area-specific options.
+
+**options**: get or set active options
+
+    $('img').mapster('options');
+    $('img').mapster('options',options);
+
+When called without the "options" parameter, returns an object with all active options. When the parameter is included, the active options are updated for the imagemap, and any area options are merged with existing area options. Unlike "rebind", this will not rebind or reapply any options, but only update the state. This may affect future actions, but it will not change any existing state information.
 
 ## Options
 
@@ -127,6 +139,12 @@ The following options determine behavior for areas.
     isSelectable: true | false
 
 When true, the image map will function like a multiple-select menu. Users can click any area to select or deselect it. When applied to the entire map, it determines whether or not the click-selection functionality is enabled. When applied to an area, it determines whether that individual area (or group) can be selected. By default, the map and all areas are selectable.
+
+**isDeselectable**: the map or area on the map can be deselected.
+
+    isDeselectable: true | false
+
+Normally true, this option can be used to prevent users from unselecting items once they have been selected. When combined with `singleSelect`, the effect is that one and only one option can be selected at any given time. Users cannot deselect the active option. This provides a menu-like functionality. It is possible for zero items to be selected if this is the default state (or the only selected item is deselected programatically).
 
 **singleSelect**: only one area can be selected at a time
 
