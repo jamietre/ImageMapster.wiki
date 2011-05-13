@@ -1,7 +1,20 @@
-1.0.9
+5/12/2011 1.0.10
+
+* ignore errors when binding mapster to invalid elements
+* minor performance improvements
+* fixed command queue problem (broke in 1.0.9) for commands issued after bind, but before image is ready
+* enhanced tests
+
+5/10/2011 1.0.9
 
 * added "unbind" option to remove mapster from an image
-* clear command queue after processing
+* add 'options' option
+* add 'rebind' option
+* add isDeselectable option
+* handle exceptions better (when acting on unbound images)
+* add 'get' method to retrieve selections
+* add unbind options
+* clear command queue after processing 
 
 5/5/2011 Released 1.0.8
 
