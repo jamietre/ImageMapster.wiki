@@ -130,6 +130,12 @@ The width of the outline.
 
 Use a fade effect when highlighting areas on mouseover. NOTE: This effect does not use jQuery UI. Planned enhancements in the near future include integration with jQuery UI effects.
 
+**altImage**: an image to use as the source of the mouseover effect.
+
+    altImage: url string
+
+When specified, the mapster will highlight areas using data obtained from an alternate image, instead of using an opacity effect. 
+
 ###Area selection state options
 
 The following options determine behavior for areas.
@@ -260,16 +266,27 @@ This can be used to control tooltip closing behavior directly, if desired.
 
 ###Callbacks and events
 
+**onConfigured**: a callback when the mapster has finished initial configuration
+
+    onConfigured(success): null | function
+    --
+    this: mapster bound image
+    success: true or false
+
+This event is fired when the mapster configuration completes. When control execution continues after a first-time bind operation, the mapster is not guaranteed to be configured, because images are loaded asynchronously by web browsers. If a mapster is bound to an image that is not yet loaded, it will attempt to rebind every 200 milliseconds. This event will be fired when it is eventually successful, or the length of time specified by `configTimeout` is exceeded (default of ten seconds).
+
+The `altImage` option will also increase the time needed to configure, because the alternate image is loaded by the client at configure time to ensure it is available immediately when needed.
+
 **onClick**: a callback when an area is clicked. 
 
-    onClick: null | function
+    onClick(data): null | function
  
 This event occurs when the usual `click` event happens, but includes data from the mapster about the area:
 
     function clickHandler(data) {
         //this = area element clicked
         //data = {
-            target: area DOM element clicked
+            e: jQuery eventObject
             listTarget: matching $(item) from boundList
             areaTarget: matching $(area)
             areaOptions: options active for this area
