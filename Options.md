@@ -130,7 +130,7 @@ The width of the outline.
 
 Use a fade effect when highlighting areas on mouseover. NOTE: This effect does not use jQuery UI. Planned enhancements in the near future include integration with jQuery UI effects.
 
-**altImage**: an image to use as the source of the mouseover effect.
+**altImage**: an image to use as the source of the mouseover and highlight effect.
 
     altImage: url string
 
