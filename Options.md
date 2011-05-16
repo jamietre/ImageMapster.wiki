@@ -56,6 +56,10 @@ Removes the ImageMapster binding from an image and restores it to its original s
 
 If the optional "preserveState" parameter is true, the selection overlay and any active tooltips will be preserved. Tooltips can still be dismissed by a user click, but once unbound, the selection states can no longer be controlled either by the user or programatically.
 
+_Notes:_ When a mapster is first bound, several things happen. A `div` element is created which wraps the image. Its background is set to the image source, and the original image is set invisible. Additionally, two (or three, if using `altImage`) canvases are created (for HTML5 browsers), or a single SVG element is created for Internet Explorer. Finally, profile information about each bound image map is stored in memory. Finally, event handlers are bound to the image map.
+
+The "unbind" method cleans up these resources: it removes the wrapper, restores the image to its original visibility state, and releases internal resources. When using 'preserveState', the internal resources are cleaned up and event handling is disabled, but HTML elements are _not_ released. If a new mapster is bound to the same image, these will be properly released before the new mapster is created.
+
 **rebind**: rebind ImageMapster with new options
 
     $('img').mapster('rebind',options);
