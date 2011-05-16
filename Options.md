@@ -134,7 +134,15 @@ Use a fade effect when highlighting areas on mouseover. NOTE: This effect does n
 
     altImage: url string
 
-When specified, the mapster will highlight areas using data obtained from an alternate image, instead of using an opacity effect. 
+When specified, the mapster will highlight areas using the image data obtained from the same area in an alternate image, instead of using an opacity effect. This feature is currently only available in browsers with HTML5 canvas support (excluding IE9 at present). This will be part of 1.0.11 which is unreleased as of this time, but is available through the source repository. If this feature is enabled when an unsupported browser is used, it will fall back to the normal highlight method. 
+
+In implementation this feature still uses opacity effects to fade in and out and distinguish selected from highlighted areas. Because the settings that are likely to be used when using this option instead of the normal highlighting method are different, and this effect is not supported universally, alternative options are used to tell mapster how to render these effects. This ensures that you can still control the default effect independently.
+
+    altImageFill: true,
+    altImageStroke: false,
+    altImageOpacity: 0.7
+
+At this time, these are the only options that can be specified independently from the normal highlighting options. This will likely be updated to include all options before release. All other effect options will be shared by both highlight rendering methods.
 
 ###Area selection state options
 
