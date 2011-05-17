@@ -1,7 +1,7 @@
 5/17/2011 1.0.11 (unreleased)
 
 * add "onConfigure" event
-* minor performance improvements
+* minor performance improvements: cache area selectors, consolodate indexes, optimize for loops
 * cleanup in VML mode, use 2nd VML layer to minimize selects
 * finally fix IE9 canvas support (fader problem with IE timer)
 * enable fading in most IEs (all except 8 apparently)
