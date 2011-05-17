@@ -1,3 +1,17 @@
+5/17/2011 1.0.11 (unreleased)
+
+* add "onConfigure" event
+* minor performance improvements
+* cleanup in VML mode, use 2nd VML layer to minimize selects
+* finally fix IE9 canvas support (fader problem with IE timer)
+* enable fading in most IEs (all except 8 apparently)
+* fix flickering on fades when moving quickly
+* added "altImage" option
+* added onConfigured callback
+* fixed problems with cleanup (not removing wrap)
+* added failure timeout for configure
+* very untested right now
+
 5/12/2011 1.0.10
 
 * ignore errors when binding mapster to invalid elements
