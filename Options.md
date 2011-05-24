@@ -98,9 +98,22 @@ Each option is shown in the following format:
 
 That is, the first value shown is the default, and any other possible values are shown. If only specific values are permitted, then those values will be explicitly listed separated by a bar `|`. If any value of a particular type, e.g. `string` is allowed, then the type will be shown.
 
-###Area selection rendering options
+###Area highlight/selection rendering options
 
-The options below control the way highlighted areas are rendered. Each  and can be applied globally to the map, or to each element. 
+The options below control the way highlighted areas are rendered. Each can be applied globally to the map, or to each element. These options apply to either *highlighted* or *selected* areas. Highlighting occurs when the mouse enters an area on the image map. Selection occurs when an area is clicked, and selection is enabled. These options will be applied to both situations if present in the root of the options object. They can also be applied to one or the other situations specifically using the `render_highlight` and `render_select` options. For example:
+
+    options={
+        stroke: true,
+        fillColor: '222222',
+        render_highlight: {
+            fillOpacity: 0.2
+        },
+        render_select: {
+            fillOpacity: 0.8
+        }
+    }
+
+The options for `stroke` and `fillColor` would be applied to both highlighting and selecting, but different fill opacities would apply to the two different situations. The options which apply are:
 
     fill: true | false
 
@@ -113,6 +126,16 @@ The color used for flood fill.
     fillOpacity: 0.2
 
 The opacity of the fill.
+
+    altImage: 'url/to/image'
+
+An alternate image identified by the parameter will be used to highlight areas. When this option is present, this supercedes the "fill" option, and each area will be filled using the exact same area from the alternate image. The alternate image should be exactly the same size as the primary image to which the mapster is bound. Alternate images can be used for either render, select, or both, and when used for both, it is possible to have two alternate images. That is, you may use a different image for both highlighting and selection.
+
+When a mapster is initially bound, the alternate images are preloaded to ensure that the effects are not slow. Depending on the size of the images and whether or not the user's browser has cached them, this could take a few seconds. The image map will not respond until the loading has completed. You can use the `onConfigured` event to take action when binding has fully finished. For example, if the delay seems significant in some situation, you could superimpose an ajax loader image over the map to indicate that the page is still loading when first binding, and clear it using this event.
+
+   altImageOpacity: 0.2
+
+The opacity of the alternate image. This permits the underlying image and the alternate images to be blended for a highlight or selection effect, if desired.
 
     stroke: true
 
