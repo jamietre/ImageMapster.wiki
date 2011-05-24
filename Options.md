@@ -100,7 +100,7 @@ That is, the first value shown is the default, and any other possible values are
 
 ###Area highlight/selection rendering options
 
-The options below control the way highlighted areas are rendered. Each can be applied globally to the map, or to each element. These options apply to either *highlighted* or *selected* areas. Highlighting occurs when the mouse enters an area on the image map. Selection occurs when an area is clicked, and selection is enabled. These options will be applied to both situations if present in the root of the options object. They can also be applied to one or the other situations specifically using the `render_highlight` and `render_select` options. For example:
+The options below control the way highlighted areas are rendered. Each can be applied globally to the map, or to each element, using the `areas` option to pass area-specific options. These options apply to either *highlighted* or *selected* areas. Highlighting occurs when the mouse enters an area on the image map. Selection occurs when an area is clicked, and selection is enabled. These options will be applied to both situations if present in the root of the options object. They can also be applied to one or the other situations specifically using the `render_highlight` and `render_select` options. For example:
 
     options={
         stroke: true,
