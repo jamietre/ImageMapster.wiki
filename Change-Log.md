@@ -1,16 +1,22 @@
-5/17/2011 1.0.11 (unreleased)
+version 1.1.1 beta (unreleased)
+* automatically ignore areas with "nohref" attribute
+* added "includeKeys" option (area-specific)
+* added "ignoreKeys" options
+* bugfix: ignore areas with no mapkey when it is provided
+* bugfix: not binding properly when no mapkey provided
+* added 'highlight' option to enable highlighting of areas from code
 
-* add "onConfigure" event
-* minor performance improvements: cache area selectors, consolodate indexes, optimize for loops
-* cleanup in VML mode, use 2nd VML layer to minimize selects
-* finally fix IE9 canvas support (fader problem with IE timer)
-* enable fading in most IEs (all except 8 apparently)
+version 1.1
+* added per-action options (highlight, select)
+* fixed memory leaks
+* minor performance improvements
+* cleanup in VML mode
+* fix IE9 canvas support (fader problem)
 * fix flickering on fades when moving quickly
-* added "altImage" option
+* add altImage options
 * added onConfigured callback
 * fixed problems with cleanup (not removing wrap)
 * added failure timeout for configure
-* very untested right now
 
 5/12/2011 1.0.10
 
