@@ -28,7 +28,7 @@ This example shows a usage incorporating most of the options.
         isSelectable: true,         // areas can be selected/deselected
         mapKey: 'title',            // the attribute on each area tag that identifies
                                     // it uniquely (or as part of a group with the same value)
-        mapValue: 'full',           // a user-defined attribute on the area tag that will be passed
+        mapValue: 'data-text',           // a user-defined attribute on the area tag that will be passed
                                     // in onGetList - can be used for quick and dirty listmaking
         listKey: 'name',            // the attribute on the external list that matches it with 
                                     // the image map. These values should correspond with the 
@@ -60,11 +60,11 @@ The last option, `areas`, adds area-specific configuration options. The `key` pr
 
     <img src="images/usamap.png" usemap="#usamap">
     <map name="usamap">
-        <area href="#" title="HI" full="Hawaii" shape="poly" coords="169,391,170,389,172,388,172,389,170,391,169,391">
+        <area href="#" title="HI" data-text="Hawaii" shape="poly" coords="169,391,170,389,172,388,172,389,170,391,169,391">
         .... // additional areas
     </map>
 
-"full" is not a real HTML attribute, but is a _custom attribute_ used to provide a full name for each area. This is identified with the `mapValue` option, and is used to simplify creating associated lists. The `onGetList` callback will provide the keys & values for each unique area.
+The attribute named "data-text" is used to comply with HTML5 standards for data attributes. You are not required to use attribute names beginning with "data", however. This attribute name is identified with the `mapValue` option, and is used to simplify creating associated lists. The `onGetList` callback will provide the keys & values for each unique area.
 
 **Setting initial selected state**
 
