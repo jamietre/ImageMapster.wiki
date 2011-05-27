@@ -13,7 +13,7 @@ Compatible with
 * Chrome -10
 * Opera 9-10
 
-This plugin started as an extension to code originally written by David Lynch for [[http://davidlynch.org/js/maphilight/docs/]]. It still incorporates some of the original code and core rendering algorithms. 
+This plugin started as an extension to code originally written by David Lynch for [[http://davidlynch.org/js/maphilight/docs/]]. It still incorporates some of the core rendering algorithm. 
 
 ## Example Usage
 
