@@ -1,7 +1,11 @@
-version 1.1.1 beta (unreleased)
-* automatically ignore areas with "nohref" attribute
-* added "includeKeys" option (area-specific)
-* added "ignoreKeys" options
+version 1.1.1
+
+* Fixed fading in old IE and Opera
+* Major enhancement to permit complex area grouping and area exclusions (masks):
+  * allow areas to be members of multiple groups (mapKey accepts CSV)
+  * added "noHrefIsMask" option to determine "nohref" attribute treatment
+  * added "isMask" option (area-specific)
+  * added "includeKeys" option (area-specific)
 * bugfix: ignore areas with no mapkey when it is provided
 * bugfix: not binding properly when no mapkey provided
 * added 'highlight' option to enable highlighting of areas from code
