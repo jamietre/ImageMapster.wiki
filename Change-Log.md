@@ -1,4 +1,4 @@
-version 1.1.1
+6/3/2010 version 1.1.1
 
 * Fixed fading in old IE and Opera
 * Major enhancement to permit complex area grouping and area exclusions (masks):
