@@ -1,20 +1,20 @@
 6/3/2010 version 1.1.1
 
-* Fixed fading in old IE and Opera
 * Performance improvement: cache area groups on map binding to eliminate need for attribute selector
 * Significant enhancement to permit complex area grouping and area exclusions (masks):
-  * allow areas to be members of multiple groups (mapKey accepts CSV)
-  * added "noHrefIsMask" option to determine "nohref" attribute treatment
-  * added "isMask" option (area-specific)
-  * added "includeKeys" option (area-specific)
+  * added: mapKey can contain multiple keys, allowing an area to be a member of multiple groups
+  * added: "noHrefIsMask" option to determine "nohref" attribute treatment
+  * added: "isMask" option (area-specific)
+  * added: "includeKeys" option (area-specific)
+* added: 'highlight' method to enable highlighting of areas from code
+* bufgix: fading didn't work in IE6-7, some Operas. Should work in all browsers except IE8 now.
 * bugfix: ignore areas with no mapkey when it is provided
 * bugfix: not binding properly when no mapkey provided
-* added 'highlight' option to enable highlighting of areas from code
 
 version 1.1
 
-* added per-action options (highlight, select)
-* fixed memory leaks
+* added: per-action options (highlight, select)
+* fixed some memory leaks
 * minor performance improvements
 * cleanup in VML mode
 * fix IE9 canvas support (fader problem)
