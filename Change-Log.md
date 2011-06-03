@@ -11,6 +11,7 @@ version 1.1.1
 * added 'highlight' option to enable highlighting of areas from code
 
 version 1.1
+
 * added per-action options (highlight, select)
 * fixed memory leaks
 * minor performance improvements
