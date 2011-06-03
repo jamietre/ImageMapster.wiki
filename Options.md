@@ -10,6 +10,8 @@ Basic usage and options. Generally speaking, you just apply ImageMapster to a jQ
 
     $('img').mapster(options);
 
+Any non-image elements in the jQuery object will be ignored.
+
 **select**: Cause an area to become "selected"
 
     $('area').mapster('select');
@@ -34,6 +36,11 @@ Select or deselect alements from jQuery objects wrapping "area" tags on the map 
     key: string or comma-separated strings
 
 Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*)
+
+
+    $('img').mapster('highlight',selected,key);   ** version 1.1.1
+
+This method is identical to `set` except that it causes the highlight rather than select effect, as if the user had moved their mouse over that area. It is not possible to highlight more than one area at a time. If another area is highlighted programatically, any previously highlight will be removed.
 
 **get**: get keys for all selected areas
 
@@ -211,11 +218,15 @@ The area in question is selected. To set default selections when creating a new 
 
 **mapKey**: an attribute identifying each imagemap area. 
 
-    mapKey: 'title' | string | null
+    mapKey: '' | string 
 
-Each `area` tag in the image map should be identified with this attribute. Any areas that share the same value will be considered part of a group, and acted on simultaneously. If any member of a group is selected or highlighted, then all members will be. If you don't want this functionality, ensure each key is unique. Any `area` tags that are missing this attribute will be excluded from the image map entirely. (This is functionally identical to setting `staticState=false`.
+If specified, this refers to an attribute on the `area` tags that will be used to group them logically. Any areas containing the same `mapKey` will be considered part of a group, and rendered together when any of these areas is activated. If you don't want this functionality, ensure each key is unique. When `mapKey` is omitted, then each area is considered to be independent from the other and no grouping is applied.
 
-If no `mapKey` is provided, then each area will be treated individually. Furthermore, if not provided, ImageMapster will assign an attribute called *mapster_id* to each area in order to facilitate referencing internal data associated with each area. If a `mapKey` is provided, no changes will be made to the markup.
+When `mapKey` is present, any `area` tags that are missing this attribute will be excluded from the image map entirely. This is functionally identical to setting `staticState=false` for these areas, except they will be inaccessible through the API.
+
+It is recommended to use the legal tag `title` as the map key. Sometimes, though, you may not wish to use `title` because some browsers will show this value when hovering. You can use any other attribute you want, legal or not, but you can maintain HTML5 compliance by using tags that start with "data-", for example, `data-mapkey`.
+
+You can specify more than one value in the `mapKey` attribute. This will cause an area to be a member of more than one group. The area may have different options in the context of each group. When the area is physically moused over, the first key listed will identify group that's effective for that action. 
 
 **mapValue**: an attribute on each `area` tag containing additional descriptive information about an area.
 
@@ -224,6 +235,59 @@ If no `mapKey` is provided, then each area will be treated individually. Further
 This option is applicable only when using *onGetList*. When set, the data provided to the callback function will include this text for each group. This can be used to simplify building a list with associated information, without having to match against another resource. It also ties this information to the image map itself. It is not required to use this option when using `onGetList`.
 
 If there are grouped areas (areas with the same key) then the value from the first one found with data in this attribute will be used.
+
+**includeKeys**: when rendering an area or area group, also render the group (or groups) specified
+
+    includeKeys: 'group1,group2,...'          ** version 1.1.1 **
+
+This is an area-specific option that allows you to create supergroups. When the area for which this option has been set is highlighted or selected, all the areas specified in the `includeKeys` list will also be rendered. This is a one-way relationship - that is, when the area from "group1" is highlighted, it will not activate an area which has included group1.
+
+**isMask**: the area is a mask rather than a highlighted area. 
+
+    isMask: false | true                      ** version 1.1.1 **
+
+Normally, every area in an imagemap is an active area, and would be highlighted when moused over (unless its behavior was otherwise specified with `staticState`)> The `isMask` option allows you to identify an area as being a mask. When a mask is part of an area group, the masked area will be specifically excluded from the rendering of a highlight or selected state.
+
+This is usually used in conjunction, or instead of, the `nohref` attribute of the area tag. When `nohref` is specified on an area tag, that area is specifically excluded from the hotspot of any area that encompasses it. This can be used to create "holes" in hotspots. By default, ImageMapster will treat these areas as masks, the same as if this option had been applied.
+
+Sometimes you won't be able to use `nohref` to identify something as a mask, for example, if you intend to re-use an area has both a mask, and an independent hotspot. This would be typical if you wanted to a selectable area that was completely included within another selectable area, but functioned independently, such as concentric circles. In this case, you would need to identify the inner circle as both a mask, and a hotspot. The `nohref` attribute would make it not act as a hotspot, and only function as a mask. You couldn't also select the inner area. You can solve this problem by including the inner circle in two different groups - one group which is a mask for the main area, and another which is an independent selectable area. You can specify different options for each group, so even though it's just one area, it can function as two completely independent ones.
+
+For example, the markup for two concentric circles, both of which are selectable, might look like:
+
+    <area shape="circle" group="outer-circle" coords="100,81,59" href="#">
+    <area shape="circle" group="inner-circle,outer-circle-mask" coords="101,81,36" href="#">
+
+the ImageMapster options would be:
+
+    {
+        areas: [
+            { key: "outer-circle",
+              includeKeys: "outer-circle-mask"   // causes the mask to be included when this area is highlighted
+            },
+            {
+                key: "outer-circle-mask",
+                isMask: true                     // causes the inner circle to be treated as a mask, but only
+                                                 // in the context of the "outer-circle-mask" group
+            }
+            // no special options needed for "inner-circle" - we want it to be treated normally on mouseover
+        ];
+    }
+
+There may also be situations where you do not want an area marked with `nohref` to be treated as a mask. For example, given "area1" and "area2," you may want to create a configuration where mousing over "area1" causes both "area1" and "area2" to be highlighted, but "area2" should not be highlighted on its own when it is moused over. In this situation, you'll need to use "nohref" to prevent the hover behavior for the area, but you still want it to be treated normally when it's rendered as a result of mousing over "area1."  You can accomplish this using the `noHrefIsMask` global option, below.
+
+Generally, masked areas will appear as a window to the underlying image. If stroke is in effect, the stroke will be rendered for the mask as well as the areas, to create both inner and outer borders. You can always specifically enable or disable this, or any other effect, for any area as desired.
+
+**noHrefIsMask**: Treat areas containing the `onhref` attribute (or missing the `href` attribute) as masks. This is true by default.
+
+    noHrefIsMask: true | false                      ** version 1.1.1 **
+
+Set this to "false" to disable automatic masking of these areas. You can control them explicitly by creating independent groups for areas you wish to mask and assigning the `isMask` area-specific option when using this option.
+
+There are some things to be aware of when using `nohref` and masking:
+
+ * You must put the `area` that include the `nohref` attribute before other areas that overlap it, or it will be ignored.
+ * You should also explicitly omit the `href` tag when using `nohref`.
+ * Due to limitations in rendering with VML (e.g. Internet Explorer 6-8), it is not possible to create a true mask, which would allow the underlying image to show through the masked area. Instead, the "masked" areas are rendered on top of the highlighted area in a different color. This can be specified for each area (see the `fillColorMask` option below) to create the best possible effect. 
 
 ###External list options
 
