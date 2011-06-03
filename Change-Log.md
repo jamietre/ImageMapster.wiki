@@ -1,7 +1,8 @@
 6/3/2010 version 1.1.1
 
 * Fixed fading in old IE and Opera
-* Major enhancement to permit complex area grouping and area exclusions (masks):
+* Performance improvement: cache area groups on map binding to eliminate need for attribute selector
+* Significant enhancement to permit complex area grouping and area exclusions (masks):
   * allow areas to be members of multiple groups (mapKey accepts CSV)
   * added "noHrefIsMask" option to determine "nohref" attribute treatment
   * added "isMask" option (area-specific)
