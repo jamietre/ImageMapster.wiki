@@ -90,6 +90,7 @@ For example, you could bind in image with a specific set of options; programatic
 When called without the "options" parameter, returns an object with all active options. When the parameter is included, the active options are updated for the imagemap, and any area options are merged with existing area options. Unlike "rebind", this will not rebind or reapply any options, but only update the state. This may affect future actions, but it will not change any existing state information.
 
 **get_options**: get active options
+
     $('img').mapster('get_options');
     $('img').mapster('get_options',key);
     $('img').mapster('get_options',key,effective);
