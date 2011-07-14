@@ -61,9 +61,9 @@ Removes the ImageMapster binding from an image and restores it to its original s
 
     $('img').mapster('unbind',preserveState);
     ---
-    preserveState: true | false
+    preserveState: bool _preserve the current state when unbinding including tooltips and selection overlay_
 
-If the optional "preserveState" parameter is true, the selection overlay and any active tooltips will be preserved. Tooltips can still be dismissed by a user click, but once unbound, the selection states can no longer be controlled either by the user or programatically.
+If the optional "preserveState" parameter is true, the selection overlay and any active tooltips will be preserved. Tooltips can still be dismissed by a user click, but once unbound, the selection states can no longer be controlled either by the user or programatically. To remove them, the actual DOM elements must be removed.
 
 _Notes:_ When a mapster is first bound, several things happen. A `div` element is created which wraps the image. Its background is set to the image source, and the original image is set invisible. Additionally, two (or three, if using `altImage`) canvases are created (for HTML5 browsers), or a single SVG element is created for Internet Explorer. Finally, profile information about each bound image map is stored in memory. Finally, event handlers are bound to the image map.
 
@@ -75,7 +75,11 @@ The "unbind" method cleans up these resources: it removes the wrapper, restores 
     ---
     options: object _a JavaScript object containing ImageMapster options_
 
-This will refresh the options applied to the current map, and refresh state information to reflect new area-specific options.
+**snapshot**: take a "snapshot" of the current selection state, and reset ImageMapster
+
+This option is similar to unbind with preserveState. After a snapshot, any active selections will still appear as they did at the time of the snapshot, but they are no longer part of the ImageMapster. This is useful for configuring an initial state, or creating complex representations that may not be easily accomplished with area configuration options.
+
+For example, you could bind in image with a specific set of options; programatically select some areas; and take a snapshot; then set new options that cause a different rendering mode. This way you could have certain areas appear differently from the selection highlight, but be "highlighted again" using the new rendering options. Any effects in place at the time of the snapshot essentially become part of the image and are not affected by future operations.
 
 **set_options**: set active options
 
