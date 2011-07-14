@@ -26,28 +26,30 @@ Programatically select elements from the image map. The programmatic selection/d
 
     $('area').mapster('set',selected);
     ---    
-    selected: true | false
+    selected: bool _whether the area should be selected or deselected_
 
-Select or deselect alements from jQuery objects wrapping "area" tags on the map based on truthiness of selected.
+Select or deselect alements from jQuery objects wrapping "area" tags on the map based on truthiness of selected. If the area represents a bound area on the imagemap, it will be selected or deselected.
 
     $('img').mapster('set',selected,key);
     ---
-    selected: true | false
+    selected: bool _whether the area should be selected or deselected_
     key: string or comma-separated strings
 
 Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*)
 
-
     $('img').mapster('highlight',selected,key);   ** version 1.1.1
+    ---
+    selected: bool _whether the area should be highlighted or unhighlighted_
+    key: string _a mapKey identifying an area or group_
 
-This method is identical to `set` except that it causes the highlight rather than select effect, as if the user had moved their mouse over that area. It is not possible to highlight more than one area at a time. If another area is highlighted programatically, any previously highlight will be removed.
+This method is identical to `set` except that it causes the highlight rather than select effect, as if the user had moved their mouse over that area. It is not possible to highlight more than one area at a time. If another area is highlighted programatically, any previously highlight will be removed. The highlight will be removed when any user-event that would normally cause a highlight to be removed occurs (e.g. moving the mouse into any area).
 
 **get**: get keys for all selected areas
 
     $('img').mapster('get');
     $('img).mapster('get',key);
     ---
-    key: string of a single mapKey 
+    key: string _a single mapKey identifying an area or area group_
 
 When no "key" parameter is included, returns a comma-separated list of keys representing the areas currently selected. If specified, returns true or false indicating whether the area specified is selected.
 
@@ -70,15 +72,30 @@ The "unbind" method cleans up these resources: it removes the wrapper, restores 
 **rebind**: rebind ImageMapster with new options
 
     $('img').mapster('rebind',options);
+    ---
+    options: object _a JavaScript object containing ImageMapster options_
 
 This will refresh the options applied to the current map, and refresh state information to reflect new area-specific options.
 
-**options**: get or set active options
+**set_options**: set active options
 
-    $('img').mapster('options');
-    $('img').mapster('options',options);
+    $('img').mapster('set_options',options);
+    ---
+    options: object _a JavaScript object containing only options to be updated_
 
 When called without the "options" parameter, returns an object with all active options. When the parameter is included, the active options are updated for the imagemap, and any area options are merged with existing area options. Unlike "rebind", this will not rebind or reapply any options, but only update the state. This may affect future actions, but it will not change any existing state information.
+
+**get_options**: get active options
+    $('img').mapster('get_options');
+    $('img').mapster('get_options',key);
+    $('img').mapster('get_options',key,effective);
+    ---
+    key: string _a single mapKey _
+    effective: bool _when true, returns effective rather than assigned options_
+
+When called with no parameters, returns the options that the mapster was configured using. When called with a single `key` it returns the area-specific options assigned to that area. The final parameter `effective` determines whether the actual options in effect for this area, or the specific options assigned are returned.
+
+Areas inherit the global options assigned, but can be overridden by area-specific options. The "effective" options contain all options including those that are inherited, as well as any specifically assigned to the area.
 
 ## Options
 
