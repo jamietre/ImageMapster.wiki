@@ -10,6 +10,14 @@ Basic usage and options. Generally speaking, you just apply ImageMapster to a jQ
 
     $('img').mapster(options);
 
+All images in the jQuery object will be bound. Each image must be bound to an image map identified with the `usemap` attribute. If there is no `usemap` attribute, or it does not refer to a valid `map`, then the image will be ignored.
+
+Images are often not completely loaded when script execution begins. ImageMapster will ensure that all images are loaded before it permits interaction from the client.  If an alternate image is specified, this will also be preloaded.
+
+Because images are loaded asynchronously, code execution will often return to your script before the ImageMapster is available. If you apply other methods to it (such as selecting or deselecting areas), these commands will be queued until the image has been loaded, and then executed automatically. So you don't need to worry about using callbacks for initial configuration. You can assign a function to a callback when configuration is complete if needed to perform other setup activities on the page.
+
+## Methods
+
 Any non-image elements in the jQuery object will be ignored.
 
 **select**: Cause an area to become "selected"
