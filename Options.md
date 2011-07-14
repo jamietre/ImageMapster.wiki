@@ -10,7 +10,7 @@ Basic usage and options. Generally speaking, you just apply ImageMapster to a jQ
 
     $('img').mapster(options);
 
-All images in the jQuery object will be bound. Each image must be bound to an image map identified with the `usemap` attribute. If there is no `usemap` attribute, or it does not refer to a valid `map`, then the image will be ignored.
+All images in the jQuery object will be bound. The specific example above will attempt to bind to all images present on the page. Each image must be bound to an image map identified with the `usemap` attribute. If there is no `usemap` attribute, or it does not refer to a valid `map`, then the image will be ignored. Therefore you can use this syntax to activate all imagemaps on a page. Because pages often contain many images, though, it will be faster to select just the image you are targeting using a more specific selector.
 
 Images are often not completely loaded when script execution begins. ImageMapster will ensure that all images are loaded before it permits interaction from the client.  If an alternate image is specified, this will also be preloaded.
 
