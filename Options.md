@@ -381,13 +381,13 @@ If any behavior option is used, any active tooltip will disappear when a new one
 
 This will call a function when a tooltip is shown, with the following data:
 
-    function showToolTipHandler(area,obj) {
-         obj = {
-                target: area,
-                areaTarget: $(area),
+    function showToolTipHandler(data) {
+         // this = area element bound to the tooltip
+          //data = {
+                toolTip: jQuery object of the tooltip container
                 areaOptions: { area_options },
-                key: "area_key",
-                selected: true | false
+                key: map key for this area,
+                selected: true | false - current state of the area
          };
     } 
 
@@ -416,11 +416,9 @@ This event occurs when the usual `click` event happens, but includes data from t
         //this = area element clicked
         //data = {
             e: jQuery eventObject
-            listTarget: matching $(item) from boundList
-            areaTarget: matching $(area)
-            areaOptions: options active for this area
+            listTarget: $(item) from boundList
             key: mapKey for this area
-            selected: whether or not item is now selected 
+            selected: true | false
         };
     }
 
