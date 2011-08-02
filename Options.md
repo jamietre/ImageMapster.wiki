@@ -375,13 +375,13 @@ At the present time there are two options available: `area-mouseout` and `toolti
 
 If any behavior option is used, any active tooltip will disappear when a new one is created. Setting this option to an empty array will result in tooltips never closing, however, it could be handled manually:
 
-**toolTipShow**: callback when a toolTip is created
+**onShowToolTip**: callback when a toolTip is created
 
-    toolTipShow: null | function
+    onShowToolTip: null | function
 
 This will call a function when a tooltip is shown, with the following data:
 
-    function toolTopShowHandler(area,obj) {
+    function showToolTipHandler(area,obj) {
          obj = {
                 target: area,
                 areaTarget: $(area),
