@@ -110,6 +110,15 @@ When called with no parameters, returns the options that the mapster was configu
 
 Areas inherit the global options assigned, but can be overridden by area-specific options. The "effective" options contain all options including those that are inherited, as well as any specifically assigned to the area.
 
+**tooltip**: show/hide tooltips from code
+
+    $('img').mapster('tooltip',key,area);
+    ---
+    key: the area key of the tooltip to show
+    area: element, the specific area (if the key represents an area group) near which the tooltip should be positioned.
+
+This method can be used to manipulate tooltips from code. If the global `showToolTip` option is false, these methods will still work, so you have the ability to control tooltips bound to areas completely using your own logic, if desired. These methods can also be used to have better control over events needed to close the tooltip, e.g. you could have no tooltip closing, but add a "close" button to your contianer that will cause the tooltip to close when clicked.
+
 ## Options
 
 Options can be assigned when creating a mapster in the usual jQuery plugin fashion as an object with each property representing an option name and value. Some options can also be applied on a per-element basis (if it makes sense), e.g. any rendering options, *selected*, *staticState*, *toolTip*. To apply options to an area, pass them as an array of objects in the *areas* option, with a property called *key* that identifies the area for which these options should apply. The value of *key* should match one of the *keyValues* from the areas. For example, if two-letter state codes are used as keys, the following would cause Texas and Alabama to be selected initially:
