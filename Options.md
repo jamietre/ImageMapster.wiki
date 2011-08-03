@@ -111,11 +111,9 @@ Areas inherit the global options assigned, but can be overridden by area-specifi
 
 **tooltip**: show/hide tooltips from code
 
-    $('img').mapster('tooltip',key,area);
-    ---
-    key: the area key of the tooltip to show
-    area: element, the specific area (if the key represents an area group) 
-          near which the tooltip should be positioned.
+    $('area').mapster('tooltip')        --> activate tooltip bound to the applied area
+    $('img').mapster('tooltip',"key")   --> activate tooltip for area identified by "key"
+    $('img').mapster('tooltip');        --> remove active tooltip
 
 This method can be used to manipulate tooltips from code. If the global `showToolTip` option is false, these methods will still work, so you have the ability to control tooltips bound to areas completely using your own logic, if desired. These methods can also be used to have better control over events needed to close the tooltip, e.g. you could have no tooltip closing event, but add a "close" button to your contianer that will cause the tooltip to close when clicked.
 
