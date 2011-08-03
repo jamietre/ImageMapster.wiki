@@ -33,24 +33,23 @@ Programatically select elements from the image map. The programmatic selection/d
 **set**: select or deselect an element
 
     $('area').mapster('set',selected);
+    $('img').mapster('set',selected,key);
     ---    
     selected: bool _whether the area should be selected or deselected_
 
-Select or deselect alements from jQuery objects wrapping "area" tags on the map based on truthiness of selected. If the area represents a bound area on the imagemap, it will be selected or deselected.
+Select or deselect alements from jQuery objects wrapping "area" tags on the map based on truthiness of selected. If the area represents a bound area on the imagemap, it will be selected or deselected. The method can be called from an AREA, or from a bound image, passing a specific key as a 2nd parameter
 
-    $('img').mapster('set',selected,key);
-    ---
-    selected: bool _whether the area should be selected or deselected_
-    key: string or comma-separated strings
+**highlight**: highlight, clear, or return highlight state
 
-Select or deselect alements in the mapster bound to the image using a key (as identified with option *listKey*)
+    
+    $('img').mapster('highlight')        --> returns map key of current highlighted area or null
+    $('img').mapster('highlight',"key")  --> highlight area identified by "key"
+    $('img').mapster('highlight',false)  --> remove highlight
+    $('area').mapster('highlight');      --> highlight 'area'
 
-    $('img').mapster('highlight',selected,key);   ** version 1.1.1
-    ---
-    selected: bool _whether the area should be highlighted or unhighlighted_
-    key: string _a mapKey identifying an area or group_
+This method is used to control or obtain the current highlight state. Setting the highlight does not mimic a mouseover, rather, it only sets the highlight. Events and tooltips will not be activated. Even using these methods, it is not possible to highlight more than one area at a time. If another area is highlighted programatically, any existing highlight will be removed. 
 
-This method is identical to `set` except that it causes the highlight rather than select effect, as if the user had moved their mouse over that area. It is not possible to highlight more than one area at a time. If another area is highlighted programatically, any previously highlight will be removed. The highlight will be removed when any user-event that would normally cause a highlight to be removed occurs (e.g. moving the mouse into any area).
+Once set this way, the highlight will be removed when any user-event that would normally cause a highlight to be removed occurs (e.g. moving the mouse into any area), or it is removed programatically.
 
 **get**: get keys for all selected areas
 
