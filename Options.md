@@ -334,7 +334,7 @@ There are some things to be aware of when using `nohref` and masking:
  * You should also explicitly omit the `href` tag when using `nohref`.
  * Due to limitations in rendering with VML (e.g. Internet Explorer 6-8), it is not possible to create a true mask, which would allow the underlying image to show through the masked area. Instead, the "masked" areas are rendered on top of the highlighted area in a different color. This can be specified for each area (see the `fillColorMask` option below) to create the best possible effect. 
 
-**mapSacle**: Automatically scale imagemaps to match the size of a dynamically-scaled image.
+**mapScale**: Automatically scale imagemaps to match the size of a dynamically-scaled image.
 
     mapScale: true | false
 
