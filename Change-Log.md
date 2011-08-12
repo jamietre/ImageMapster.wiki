@@ -1,3 +1,35 @@
+TODO
+
+* add tests targeting VML elements, stability of VML code is a persistent problem
+
+version 1.2 (prerelease)
+
+* another IE tweak: blur() on mouseover/click to remove browser-rendered border around area
+* force "border=0" on image to ensure consistent display across bind/unbind in IE
+* Fixed broken "onMouseover" option, added tests for onMouseover/onMouseout.
+* many performance improvements, tests, refactoring some old inefficient code.
+* fix css flickering when debinding/rebinding in HTML5 browsers
+* add "scaleMap" option to automatically resize image maps when a bound image is resized dynamically. Enabled by default if an image is displayed at a size other than its native size. 
+
+version 1.1.3 (not officially released)
+
+* revised "highlight" method API (previously undocumented). Added tests & documented.
+* added a generic prototype for parsing method data to improve consistency & stability
+* added tests for tooltip external & event bound invocation
+* added invoking tooltip from area, e.g.  $('some-area').mapster('tooltip')
+* added invoking tooltip from key, e.g. .mapster('tooltip',key);
+* Bug fix for get_options, showToolTip (related)
+* Bug fix - area id 0 on VML rendereding deselection causes all selections to disappear (introduced in beta 2)
+* Changed "get" to return true "selected" state and not "isSelected()" which includes staticState items in selected.
+* Bug fix - stroke sometimes rendered improperly when using render-specific options
+* change onClick handler to BEFORE action, permit canceling of action by returning false
+* refactor into mostly OO design - functional design was getting unwieldy.
+* fix bugs related to cascading of "staticState" options
+* add "snapshot" option
+* check for existing wrapper, skip if it already exists
+* remove map data when unbinding+preserveState -- it should act as if not there
+* IE performance improvements (optimizing rendering code a little bit)
+
 6/3/2010 version 1.1.1
 
 * Performance improvement: cache area groups on map binding to eliminate need for attribute selector
