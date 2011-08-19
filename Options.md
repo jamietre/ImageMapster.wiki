@@ -76,17 +76,31 @@ _Notes:_ When a mapster is first bound, several things happen. A `div` element i
 
 The "unbind" method cleans up these resources: it removes the wrapper, restores the image to its original visibility state, and releases internal resources. When using 'preserveState', the internal resources are cleaned up and event handling is disabled, but HTML elements are _not_ released. If a new mapster is bound to the same image, these will be properly released before the new mapster is created.
 
-**rebind**: rebind ImageMapster with new options
-
-    $('img').mapster('rebind',options);
-    ---
-    options: object _a JavaScript object containing ImageMapster options_
-
 **snapshot**: take a "snapshot" of the current selection state, and reset ImageMapster
 
 This option is similar to unbind with preserveState. After a snapshot, any active selections will still appear as they did at the time of the snapshot, but they are no longer part of the ImageMapster. This is useful for configuring an initial state, or creating complex representations that may not be easily accomplished with area configuration options.
 
 For example, you could bind in image with a specific set of options; programatically select some areas; and take a snapshot; then set new options that cause a different rendering mode. This way you could have certain areas appear differently from the selection highlight, but be "highlighted again" using the new rendering options. Any effects in place at the time of the snapshot essentially become part of the image and are not affected by future operations.
+
+**resize**: change the size of the image and map
+
+    $('img').mapster('resize',width,height,duration);
+    ---
+    image: new width of the image  OR
+    height: new height of the image
+    duration: 0 | milliseconds (to animate the resizing)
+    
+This will resize the image map to the dimensions specified. Not that *either* width or height should be passed, and the other will be calculated in the same aspect ratio as the original image. If you pass both, the results will not be good. (Though I intend to allow scaling without constraining proportions, it will be difficult to make work for certain shapes (e.g. circle), but right now it will simply scale the imagemap incorrectly if you do this). 
+
+This method will recalculate and re-render the entire imagemap, so it will work exactly the same under the new sizing scheme. When the image is unbound, the imagemap will be restored to its original condition.
+
+When using HTML5 canvases, any existing selections, etc. will be preserved during the animation. VML data cannot be resized dynamically, however, so in IE<9 the selections will be erased, then redrawn when the animation is complete.
+
+**rebind**: rebind ImageMapster with new options
+
+    $('img').mapster('rebind',options);
+    ---
+    options: object _a JavaScript object containing ImageMapster options_
 
 **set_options**: set active options
 
