@@ -360,7 +360,7 @@ If this behavior is not desired for some reason, this can be disabled by setting
 
 ###External list options
 
-**boundList**: a jQuery object whose elements are bound to the map.
+<a name="boundlist"></a>**boundList**: a jQuery object whose elements are bound to the map.
 
     boundList: null | jQuery-object
     
