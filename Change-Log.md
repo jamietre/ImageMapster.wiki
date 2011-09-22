@@ -3,14 +3,19 @@ TODO
 * add tests targeting VML elements, stability of VML code is a persistent problem
 
 version 1.2.2 - 9/22/11
+
 * masks not working in Firefox 6.0 only. behavior of context.globalCompositeOperation='source-out' and
   save/restore somehow changed in ff6. updated code to not depend (possibly) on idiosyncracies of chrome 
   and ie9. honestly not sure why it  worked before as it appears I may have been doing something wrong, 
   but the code is more explicit now and it works across all browsers.
+
 version 1.2.1
+
 * Ugh, post-release bug introduced - click callback "this" - fixed
 * Replace u.isFunction with $.isFunction to save a few bytes
+
 version 1.2
+
 * fixed fader problem for old IE (again, really this time)
 * allow selecting includeKeys areas from staticState areas
 * test browser features for filter vs. opacity
