@@ -7,6 +7,6 @@
 ### Targeting Version 1.3
 
   * API to effects (fade in/out for tooltips and highlights) so they can easily be managed by the client code, e.g. with jQuery UI
-  * Zoom to Area - in beta now in 1.2.5 - allow zooming the map to any area, or to an arbitrary location
+  * Zoom to Area - in beta now in 1.2.5 - allow zooming the map to any area, or to an arbitrary location, possibly defined by an optional user-drag-crop area
   * Break out code base into modules: core, tooltip, effects (zoom/resize), lists (bound list management)
   * Possible API change to make callback data structures consistent
