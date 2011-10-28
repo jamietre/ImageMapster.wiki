@@ -1,6 +1,12 @@
 ## Planned changes and work in progress
 
-### Very Soon
+### Targeting Version 1.2.6
 
-  * bind external list events directly in ImageMapster (e.g. so no need to set your own click/check event to select/deselect an area)
-  * option to use jquery themes for tooltip styling
+  * Allow passing of arrays interchangeable with csv lists for keys
+
+### Targeting Version 1.3
+
+  * API to effects (fade in/out for tooltips and highlights) so they can easily be managed by the client code, e.g. with jQuery UI
+  * Zoom to Area - in beta now in 1.2.5 - allow zooming the map to any area, or to an arbitrary location
+  * Break out code base into modules: core, tooltip, effects (zoom/resize), lists (bound list management)
+  * Possible API change to make callback data structures consistent
