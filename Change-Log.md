@@ -1,6 +1,35 @@
-TODO
+version 1.2.5
 
-* add tests targeting VML elements, stability of VML code is a persistent problem
+* refactor into modular architecture
+* tighten up tooltip code a little
+* zepto compatible -- requires a few monkey patches
+* bug with rebinding
+* another safari problem attempt. looking good.
+* remove "attrmatches" to save space (coded as a function, removed from tests)
+* offset 1 pixel strokes by 0.5 px to prevent the fuzzies
+* ignore UI events during resize - causes issues
+* queue all methods (highlight, data, tooltip) so configuration delays don't cause problems ever
+* unbind "load" event explicitly from images added. 
+* add dynamic images to DOM instead of loading through JS
+* ignore missing keys on some operations
+* trim results of string splits so spaces don't cause problems
+* yet more tweaking of image loading detection
+* Refactor "graphics" into an object and instiate for each instance. In Safari (and possibly mobile devices?)
+"load" callbacks were changing event order, resulting in the single instance getting wires crossed. Isolated
+each map instance completely, problem solved.
+* fix canvases re-ordered after first selection making effect sometimes inconsistent
+* fix resize bug when groups are used
+* "highlight" option
+* detect touchscreen devices
+* detect excanvas, force into !has_canvas mode if present
+
+version 1.2.4
+
+* resize bug in IE <9 fixed
+
+version 1.2.3
+
+* resize with multiple images affecting other images - fixed
 
 version 1.2.2 - 9/22/11
 
@@ -49,7 +78,7 @@ version 1.1.3 (not officially released)
 * remove map data when unbinding+preserveState -- it should act as if not there
 * IE performance improvements (optimizing rendering code a little bit)
 
-6/3/2010 version 1.1.1
+version 1.1.1 - 6/3/2010 
 
 * Performance improvement: cache area groups on map binding to eliminate need for attribute selector
 * Significant enhancement to permit complex area grouping and area exclusions (masks):
@@ -75,14 +104,14 @@ version 1.1
 * fixed problems with cleanup (not removing wrap)
 * added failure timeout for configure
 
-5/12/2011 1.0.10
+Version 1.0.10 - 5/12/2011 
 
 * ignore errors when binding mapster to invalid elements
 * minor performance improvements
 * fixed command queue problem (broke in 1.0.9) for commands issued after bind, but before image is ready
 * enhanced tests
 
-5/10/2011 1.0.9
+version 1.0.9 - 5/10/2011 
 
 * added "unbind" option to remove mapster from an image
 * add 'options' option
@@ -93,7 +122,7 @@ version 1.1
 * add unbind options
 * clear command queue after processing 
 
-5/5/2011 Released 1.0.8
+Version 1.0.8 - 5/5/2011 
 
 * Handle problem when "img.complete" is not true at config time and "set" commands are issued after initial config call but before config is complete. Queue any "set" commands and process them after the timer callback.
 * Pass listTarget to onClick callback even when !isSelectable (previously passed null)
@@ -101,34 +130,31 @@ version 1.1
 * Don't show tooltip again if the one for an area is already displayed
 * Add singleSelect option - clears any other selected item when a new item is selected
 
-4/27/2011 Released 1.0.6
-
-Bugfixes:
+Version 1.0.6 - 4/27/2011
 
 * Problem when not using mapKey 
 * staticState=false not working
 
-4/26/2011 Released 1.0.5
+Version 1.0.5 - 4/26/2011
 
 * Corrected jquery attribute selector (not using quote marks)
 * added area persistence behavior options
 * tooltips not working in Firefox - bug in area data management. Deprecated use of jquery.data for passing area-specific options, added "areas" option to replace
 * fixed "showToolTip" default property name (was showToolTips) - should have had no effect
 
-4/20/2011 Released 1.0.4
+Version 1.0.4 - 4/20/2011
 
 * allow using jQuery object for toolTip text
 
-(1.0.3)
+Version 1.0.3 (unreleased)
 
 * missing preventDefault on click (post refactor issue)
 
-4/20/2011 Released 1.0.2
+Version 1.0.2 - 4/20/2011 
 
 * fixed tooltip in IE6
 
-4/19/2011 Released 1.0.0
+Version  1.0.0 - 4/19/2011 - first official release
 
 * refactored from remaining old to use a clean namespace
-
 * added simple mouseover dialog
