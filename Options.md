@@ -1,3 +1,3 @@
 # Usage and Options
 
-Docs are now on the <a href="http://localhost:1095/ImageMapster/default.aspx?docs.html">project web site</a>
+Docs are now on the [project web site](http://www.outsharked.com/ImageMapster/default.aspx?docs.html)
