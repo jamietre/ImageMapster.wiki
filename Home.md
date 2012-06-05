@@ -5,7 +5,7 @@ Go to the [[project home page | http://www.outsharked.com/imagemapster]] to see 
 Documentation: 
 
  * [[Overview]] -- Quick start with sample usage
- * [[Options]] -- Detailed description of options and methods
+ * [Options](http://www.outsharked.com/ImageMapster/default.aspx?docs.html) -- Detailed description of options and methods
 
 With very little code you can:
 
