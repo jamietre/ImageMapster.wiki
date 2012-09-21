@@ -1,14 +1,17 @@
 ## Planned changes and work in progress
 
-### Targeting Version 1.2.6
+### Web Site
 
-  * Break out code base into modules: core, tooltip, effects (zoom/resize), lists (bound list management) - mostly done in dev
-  * Allow passing of arrays interchangeable with csv lists for keys
+* Add iPad note see [Issue 85](https://github.com/jamietre/ImageMapster/issues/85)
+
+### Targeting Version 1.2.7
+
+* Fix _target= parsing when linking areas offsite (navigateUrl)
+* Fix tooltips on ipads (should be disabled for mouseover event) [Issue 84](https://github.com/jamietre/ImageMapster/issues/84)
+* Finish tooltip code (write tests)
 
 ### Targeting Version 1.3
 
-  * Allow changing to/from alternate image without rebinding
-  * API to effects (fade in/out for tooltips and highlights) so they can easily be managed by the client code, e.g. with jQuery UI
   * Zoom to Area - in beta now in 1.2.5 - allow zooming the map to any area, or to an arbitrary location, possibly defined by an optional user-drag-crop area
-
   * Possible API change to make callback data structures consistent
+  * New API model (return a MapData)
