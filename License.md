@@ -1,1 +1,1 @@
-Please see [License](https://github.com/jamietre/ImageMapster/blob/master/LICENSE).
+Please see the [License](https://github.com/jamietre/ImageMapster/blob/master/LICENSE).
