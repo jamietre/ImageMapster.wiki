@@ -1,1 +1,1 @@
-Please see the [Change Log](CHANGELOG.md).
+Please see the [Change Log](https://github.com/jamietre/ImageMapster/CHANGELOG.md).
