@@ -19,7 +19,7 @@ This plugin started as an extension to code originally written by David Lynch fo
 
 Basic usage using default options:
 
-    $('img').mapster();
+    $('img[usemap]').mapster();
 
 This example shows a usage incorporating most of the options.
 
