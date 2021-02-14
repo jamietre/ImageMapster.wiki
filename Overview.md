@@ -2,7 +2,7 @@ Image Mapster: A Jquery Plugin to make image maps useful.
 
 Visit the [[project home page and online demo | http://www.outsharked.com/imagemapster]]. Please don't use the version of the code from there, though, it may be out of date. Download the code from here.
 
-Go to [[Options]]
+Go to [Options](http://www.outsharked.com/ImageMapster/default.aspx?docs.html).
 
 ## Details
 
